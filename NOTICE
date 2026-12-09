@@ -1,8 +1,7 @@
 BallRivoal (standalone package)
 Copyright 2026 Sky (GitHub: ChironTheCentaur)
 
-The original work in this package (BallRivoalFC/, LeanClassics/, BallRivoal.lean, check.py, AxiomAudit.lean,
-PlantedSorry.lean, controls/) is licensed under the Apache License, Version 2.0 (see LICENSE).
+The original work in this package (BallRivoalFC/, LeanClassics/, BallRivoal.lean, check.py, AxiomAudit.lean, Palomar/, AUDIT.txt, MANIFEST.sha256) is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The statement of `RiemannZetaValues.infinite_irrational_at_odd` (BallRivoalFC/Assembly.lean) is copied verbatim from
 google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/RiemannZetaValues.lean, commit ea8e3e19), Copyright The
@@ -12,3 +11,5 @@ Zeta23/ is a subset of zeta-23-lean, Copyright 2026 Anthropic, PBC, licensed und
 (LICENSE.zeta23, NOTICE.zeta23), as ported to Lean v4.35.0 / Mathlib 56a005855ea1. It is not relicensed.
 
 Mathlib and the Lean toolchain packages are fetched at build time and are not included.
+
+Historical note: pre-Palomar negative-control files (PlantedSorry.lean and controls/) existed only at commit f98cb073c8 and are not included in this revision.

@@ -20,8 +20,8 @@ theorem infinite_irrational_at_odd :
 Same name and statement, token for token, as google-deepmind/formal-conjectures
 (`FormalConjectures/Wikipedia/RiemannZetaValues.lean`, commit `ea8e3e19`, category research solved, proof `sorry`).
 formal-conjectures is on another Lean toolchain and cannot be imported, so the statement is checked twice: by text
-(`controls/ball_rivoal_fc_fidelity.py`) and by elaborating formal-conjectures' statement text in its own namespace and
-comparing the resulting `Expr` with our theorem's type (`controls/BallRivoalFCExprFidelity.lean`). No hypothesis: no
+(`Palomar/comparator.json` (historically `ball_rivoal_fc_fidelity.py` at commit `f98cb073c8`)) and by elaborating formal-conjectures' statement text in its own namespace and
+comparing the resulting `Expr` with our theorem's type (`Palomar/comparator.json` (historically `BallRivoalFCExprFidelity.lean` at commit `f98cb073c8`)). No hypothesis: no
 RH, no GRH.
 
 ## The proof
@@ -61,26 +61,28 @@ v4.35.0, used for ψ(x) ~ x. Only Mathlib (pinned at `56a005855ea17e0b0958f73ec8
 
 ## Verify it
 
+At this submitted revision:
+
 ```
 python3 check.py
 ```
 
-It runs `lake exe cache get` and `lake build` (every module), then:
+It verifies every file listed in `MANIFEST.sha256` against the shipped bytes, runs `lake exe cache get` and
+`lake build` (every module in the build closure), and runs `lake env lean AxiomAudit.lean`:
 
-* `AxiomAudit.lean`: 244 `#print axioms` lines. PASS needs every one to report only standard axioms, and the
-  set of reported names to equal the set listed.
-* `PlantedSorry.lean`: a planted `sorry` that the audit must report as `sorryAx`, so the audit is shown able to fail.
-* `controls/BallRivoalFCPlant.lean`: 45 false variants across the eight rungs that must fail at exactly the expected
-  lines, beside true restatements, which must be accepted.
-* `MANIFEST.sha256`: every checked file hashes to the shipped bytes.
+* `AxiomAudit.lean`: 244 `#print axioms` lines matching `AUDIT.txt`. PASS requires every listed declaration to
+  report only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and the set of reported names to equal
+  the set listed.
+* `MANIFEST.sha256`: every shipped Lean source, audit, Palomar packaging, and Lake manifest/toolchain file hashes
+  to the committed bytes.
 
-It writes `CHECK_RESULT.json` and exits 0 only on PASS.
+It writes `CHECK_RESULT.json` and exits 0 only on PASS. On Windows, clone with `git clone -c core.autocrlf=false`
+(or rely on `.gitattributes`) so line endings match `MANIFEST.sha256`.
 
-Statement fidelity:
+### Historical negative-control & statement-fidelity checks
 
-```
-lake env lean controls/BallRivoalFCExprFidelity.lean     # prints FIDELITY EXPR-EQUAL
-git clone https://github.com/google-deepmind/formal-conjectures FC
-git -C FC checkout ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8
-python3 -I controls/ball_rivoal_fc_fidelity.py FC --self-test
-```
+The earlier planted-`sorry` test (`PlantedSorry.lean`), negative-control mutation suite (`controls/`), and standalone
+fidelity script were executed at the historical pre-Palomar standalone commit `f98cb073c8` of this repository. Those
+intentionally failing Lean control files were removed when packaging this repository for Palomar Registry so the
+submitted tree contains no planted `sorry` or broken control modules; in this revision, statement comparison against
+the challenge declarations is mechanically checked via `Palomar/comparator.json` and `Palomar/Challenge.lean`.
